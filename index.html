@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus List - To-Do with History</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="app">
+        <header class="top">
+            <div>
+                <h1>Focus list</h1>
+                <p id="count" class="count" aria-live="polite">0 left</p>
+            </div>
+            <div class="ring-wrap" id="ring" role="img" aria-label="0% complete">
+                <svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
+                    <circle class="track" cx="22" cy="22" r="18"/>
+                    <circle id="arc" class="arc" cx="22" cy="22" r="18" pathLength="100"/>
+                </svg>
+                <span id="pct">0%</span>
+            </div>
+        </header>
+
+        <div class="tabs" role="group" aria-label="View">
+            <button type="button" data-view="tasks" aria-pressed="true">Tasks</button>
+            <button type="button" data-view="history" aria-pressed="false">History <span id="badge" class="badge">0</span></button>
+        </div>
+
+        <section id="tasksView">
+            <form id="form" class="add-form" autocomplete="off">
+                <label for="text" class="visually-hidden">New task</label>
+                <input id="text" type="text" placeholder="What needs doing?" maxlength="120">
+                <button type="submit" class="btn-add">Add</button>
+            </form>
+            <p id="error" class="error" role="alert"></p>
+            <div class="toolbar">
+                <div class="filters" role="group" aria-label="Filter tasks">
+                    <button type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" data-filter="active" aria-pressed="false">Active</button>
+                    <button type="button" data-filter="done" aria-pressed="false">Done</button>
+                </div>
+                <button type="button" id="archive" class="btn-link">Archive completed</button>
+            </div>
+            <ul id="list" class="list"></ul>
+            <p id="empty" class="empty" hidden></p>
+        </section>
+
+        <section id="historyView" hidden>
+            <h2 class="sub">Completed, last 7 days</h2>
+            <div id="chart" class="chart" role="img" aria-label="Tasks completed per day"></div>
+            <div class="toolbar">
+                <p id="histInfo" class="muted"></p>
+                <button type="button" id="wipe" class="btn-link">Empty history</button>
+            </div>
+            <div id="histList"></div>
+            <p id="histEmpty" class="empty" hidden>Nothing here yet. Archived and deleted tasks will appear in your history.</p>
+        </section>
+    </main>
+    <footer class="site-footer"><p>Saved in this browser only.</p></footer>
+</body>
+</html>
